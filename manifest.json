@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Outlook UI Studio",
+  "version": "1.0.0",
+  "description": "Clean up and customize the Outlook Web UI — hide the top bar, left app rail, ribbon, ads, or pick any element without touching your data.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.cloud.microsoft/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Outlook UI Studio",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": [
+        "src/defaults.js",
+        "src/classifier.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-clean-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Toggle Outlook UI Studio on/off"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "outlook-ui-studio",
+  "version": "1.0.0",
+  "description": "Purely visual Manifest V3 browser extension to clean up and customize Outlook on the Web.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abdulrhman02/outlook-ui-studio.git"
+  },
+  "scripts": {
+    "test": "node --test tests/verify.mjs",
+    "package": "bash scripts/package.sh"
+  }
+}

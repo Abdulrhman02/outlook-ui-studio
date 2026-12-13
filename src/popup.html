@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outlook UI Studio</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">Outlook UI Studio</h1>
+          <p class="brand-sub" id="statusText">Checking active tab...</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause all UI changes (Alt+Shift+O)">
+        <input type="checkbox" id="masterToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="presets-bar" aria-label="Quick presets">
+      <span class="section-label">Presets</span>
+      <div class="preset-grid" id="presetGrid"></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="hide" role="tab" aria-selected="true" type="button">Hide UI</button>
+      <button class="tab" data-tab="polish" role="tab" aria-selected="false" type="button">Play &amp; Polish</button>
+      <button class="tab" data-tab="custom" role="tab" aria-selected="false" type="button">
+        Picker <span class="badge" id="customCountBadge" hidden>0</span>
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- Tab 1: Hide UI Regions -->
+      <section class="tab-panel active" id="panel-hide" role="tabpanel">
+        <div id="regionsContainer"></div>
+      </section>
+
+      <!-- Tab 2: Play & Polish -->
+      <section class="tab-panel" id="panel-polish" role="tabpanel" hidden>
+        <div class="group-title">Visual Feel</div>
+
+        <label class="toggle-row">
+          <div class="row-info">
+            <span class="row-title">Compact Density</span>
+            <span class="row-desc">Tighter spacing in message &amp; folder lists</span>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="polishCompact" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="row-info">
+            <span class="row-title">Soft Rounded Panes</span>
+            <span class="row-desc">Subtle rounded corners on main panels</span>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="polishSoftCorners" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="row-info">
+            <span class="row-title">Dim Sidebars Until Hovered</span>
+            <span class="row-desc">Keep focus on your inbox until you hover left</span>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="polishDimSidebar" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="row-info">
+            <span class="row-title">Floating Quick Pill</span>
+            <span class="row-desc">Subtle corner button on Outlook for fast toggles</span>
+          </div>
+          <span class="switch small">
+            <input type="checkbox" id="uiFloatingPill" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="group-title">Sizing</div>
+
+        <div class="range-row">
+          <div class="range-header">
+            <span class="row-title">Folder Sidebar Width</span>
+            <span class="range-val" id="folderWidthVal">Default</span>
+          </div>
+          <input type="range" id="folderWidthRange" min="150" max="360" step="10" value="150" />
+          <div class="range-hints">
+            <span>Default</span>
+            <span>240px</span>
+            <span>360px</span>
+          </div>
+        </div>
+
+        <div class="range-row">
+          <div class="range-header">
+            <span class="row-title">UI Scale</span>
+            <span class="range-val" id="fontScaleVal">100%</span>
+          </div>
+          <input type="range" id="fontScaleRange" min="85" max="120" step="5" value="100" />
+          <div class="range-hints">
+            <span>85%</span>
+            <span>100%</span>
+            <span>120%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Interactive Element Picker -->
+      <section class="tab-panel" id="panel-custom" role="tabpanel" hidden>
+        <div class="picker-card">
+          <p class="picker-help">
+            Want to hide a specific button, banner, or widget? Launch the picker, hover over anything on Outlook, use <strong>&uarr;/&darr;</strong> to adjust selection, and click to hide it.
+          </p>
+          <button class="primary-btn" id="startPickerBtn" type="button">
+            Pick Element on Page
+          </button>
+        </div>
+
+        <div class="custom-list-header">
+          <span class="group-title" style="margin:0;">Custom Hidden Elements</span>
+          <button class="link-btn" id="clearCustomBtn" type="button" hidden>Restore all</button>
+        </div>
+
+        <div id="customList" class="custom-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="shortcut-hint"><kbd>Alt+Shift+O</kbd> toggle &middot; <kbd>Alt+Shift+P</kbd> pick</span>
+      <button class="link-btn danger" id="resetBtn" type="button">Reset all</button>
+    </footer>
+  </div>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

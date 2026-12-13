@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Outlook UI Studio — Pure Visual Layout Cleanup Stylesheet
+   Never alters Outlook data or network behavior; strictly visual CSS rules.
+   ========================================================================== */
+
+/* Master gate: rules only apply when data-oui-enabled="true" on <html> */
+
+/* 1. Top Bar (Suite Header) */
+html[data-oui-enabled="true"][data-oui-hide-topBar="true"] [data-oui-region="topBar"],
+html[data-oui-enabled="true"][data-oui-hide-topBar="true"] #O365_NavHeader,
+html[data-oui-enabled="true"][data-oui-hide-topBar="true"] [data-app-section="SuiteHeader"],
+html[data-oui-enabled="true"][data-oui-hide-topBar="true"] #HeaderRegion {
+  display: none !important;
+}
+
+/* 2. Far-Left App Sidebar / Left Rail (Mail, Calendar, People, To Do, Apps) */
+html[data-oui-enabled="true"][data-oui-hide-leftAppRail="true"] [data-oui-region="leftAppRail"],
+html[data-oui-enabled="true"][data-oui-hide-leftAppRail="true"] [data-app-section="LeftRail"],
+html[data-oui-enabled="true"][data-oui-hide-leftAppRail="true"] [data-app-section="AppRail"],
+html[data-oui-enabled="true"][data-oui-hide-leftAppRail="true"] [data-app-bar="true"],
+html[data-oui-enabled="true"][data-oui-hide-leftAppRail="true"] #LeftRail {
+  display: none !important;
+}
+
+/* 3. Full Command Ribbon */
+html[data-oui-enabled="true"][data-oui-hide-ribbon="true"] [data-oui-region="ribbon"],
+html[data-oui-enabled="true"][data-oui-hide-ribbon="true"] [data-app-section="Ribbon"],
+html[data-oui-enabled="true"][data-oui-hide-ribbon="true"] [data-app-section="CommandBar"],
+html[data-oui-enabled="true"][data-oui-hide-ribbon="true"] #innerRibbonContainer {
+  display: none !important;
+}
+
+/* 4. Ribbon Tab Strip Only (Home / View / Help row) */
+html[data-oui-enabled="true"][data-oui-hide-ribbonTabs="true"] [data-oui-region="ribbonTabs"] {
+  display: none !important;
+}
+
+/* 5. Folder Sidebar (Favorites, Inbox, Drafts, Sent) — collapse outer wrapper & splitter cleanly */
+html[data-oui-enabled="true"][data-oui-hide-folderPane="true"] [data-oui-region="folderPane"],
+html[data-oui-enabled="true"][data-oui-hide-folderPane="true"] [data-oui-region="folderPaneSplitter"],
+html[data-oui-enabled="true"][data-oui-hide-folderPane="true"] [data-app-section="NavigationPane"] {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  flex: 0 0 0px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 6. Reading Pane */
+html[data-oui-enabled="true"][data-oui-hide-readingPane="true"] [data-oui-region="readingPane"],
+html[data-oui-enabled="true"][data-oui-hide-readingPane="true"] [data-app-section="ReadingPane"],
+html[data-oui-enabled="true"][data-oui-hide-readingPane="true"] #ReadingPaneContainerId {
+  display: none !important;
+}
+
+/* When Reading Pane is hidden, allow the Message List to expand nicely */
+html[data-oui-enabled="true"][data-oui-hide-readingPane="true"] [data-oui-region="messageList"],
+html[data-oui-enabled="true"][data-oui-hide-readingPane="true"] [data-app-section="MessageList"] {
+  flex: 1 1 auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* 7. Ads & Upgrade Banners */
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [data-oui-region="adsAndPromos"],
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [aria-label*="advertisement" i],
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] #O365_MainLink_Upsell,
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [id*="O365_MainLink_Upsell" i],
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [aria-label*="Go ad-free" i],
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [aria-label*="Upgrade to Microsoft 365" i],
+html[data-oui-enabled="true"][data-oui-hide-adsAndPromos="true"] [aria-label*="Buy Microsoft 365" i] {
+  display: none !important;
+}
+
+/* 8. Top Bar Extra Icons (Meet Now, OneNote, My Day, Tips, Help, Copilot) */
+html[data-oui-enabled="true"][data-oui-hide-topBarExtras="true"] [data-oui-region="topBarExtras"] {
+  display: none !important;
+}
+
+/* 9. Search Box inside Top Bar */
+html[data-oui-enabled="true"][data-oui-hide-searchBar="true"] [data-oui-region="searchBar"],
+html[data-oui-enabled="true"][data-oui-hide-searchBar="true"] #searchBoxId-Mail {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Visual Polish & Layout Tweaks
+   ========================================================================== */
+
+/* Custom Folder Pane Width (resize outer wrapper and keep inner NavigationPane 100% wide) */
+html[data-oui-enabled="true"][data-oui-folder-width="custom"]:not([data-oui-hide-folderPane="true"]) [data-oui-region="folderPane"] {
+  width: var(--oui-folder-width) !important;
+  min-width: var(--oui-folder-width) !important;
+  max-width: var(--oui-folder-width) !important;
+  flex: 0 0 var(--oui-folder-width) !important;
+}
+
+html[data-oui-enabled="true"][data-oui-folder-width="custom"]:not([data-oui-hide-folderPane="true"]) [data-oui-region="folderPane"] [data-app-section="NavigationPane"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Compact Density Polish */
+html[data-oui-enabled="true"][data-oui-compact="true"] [role="option"],
+html[data-oui-enabled="true"][data-oui-compact="true"] [role="treeitem"] {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  min-height: 28px !important;
+}
+
+html[data-oui-enabled="true"][data-oui-compact="true"] [data-oui-region="ribbon"] {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+/* Soft Corners & Subtle Clean Framing */
+html[data-oui-enabled="true"][data-oui-soft-corners="true"] [data-oui-region="folderPane"],
+html[data-oui-enabled="true"][data-oui-soft-corners="true"] [data-oui-region="messageList"],
+html[data-oui-enabled="true"][data-oui-soft-corners="true"] [data-oui-region="readingPane"] {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* Dim Folder Sidebar Until Hovered (great for calm focus) */
+html[data-oui-enabled="true"][data-oui-dim-sidebar="true"] [data-oui-region="folderPane"],
+html[data-oui-enabled="true"][data-oui-dim-sidebar="true"] [data-oui-region="leftAppRail"] {
+  opacity: 0.45 !important;
+  transition: opacity 0.18s ease !important;
+}
+
+html[data-oui-enabled="true"][data-oui-dim-sidebar="true"] [data-oui-region="folderPane"]:hover,
+html[data-oui-enabled="true"][data-oui-dim-sidebar="true"] [data-oui-region="leftAppRail"]:hover {
+  opacity: 1 !important;
+}
+
+/* Font Scale (applied cleanly via zoom on main app container to preserve layout) */
+html[data-oui-enabled="true"][data-oui-font-scale="custom"] #app {
+  zoom: var(--oui-font-scale, 1);
+}
